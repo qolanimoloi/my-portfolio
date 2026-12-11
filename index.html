@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qolani Truelove Moloi — Data Analyst &amp; M&amp;E Specialist</title>
+<meta name="description" content="Portfolio of Qolani Truelove Moloi — Data Analyst, M&E Specialist and Software Developer building data pipelines for Global Fund health programmes, banking analytics, sports analytics and booking and safety apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Additions: project groups, download buttons, notice. Safe to move into styles.css later. -->
+<style>
+  .project-group { margin-top: 56px; }
+  .project-group:first-of-type { margin-top: 32px; }
+  .group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .group-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 600; margin: 0; }
+  .group-note { font-size: .9rem; opacity: .7; margin: 0; }
+
+  .pcard-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn-manual, .btn-cv-inline, .btn-live {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 14px; border-radius: 6px; font-size: .85rem; font-weight: 600;
+    font-family: 'JetBrains Mono', monospace; text-decoration: none; cursor: pointer;
+    color: #2dd4bf; background: transparent; border: 1px solid #2dd4bf;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn-manual:hover, .btn-manual:focus-visible,
+  .btn-live:hover, .btn-live:focus-visible { background: #2dd4bf; color: #0b1215; outline: none; }
+  .btn-live--app { color: #38bdf8; border-color: #38bdf8; }
+  .btn-live--app:hover, .btn-live--app:focus-visible { background: #38bdf8; color: #0b1215; }
+  .btn-manual[data-ready="false"] { border-style: dashed; }
+  .manual-hint { font-size: .75rem; opacity: .6; align-self: center; }
+
+  .hero-cta .btn-cv { border-color: #d4a935; color: #d4a935; }
+  .hero-cta .btn-cv:hover, .hero-cta .btn-cv:focus-visible { background: #d4a935; color: #0b1215; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+    background: #111a1f; color: #e8f1f2; border: 1px solid #2dd4bf; border-radius: 8px;
+    padding: 12px 18px; font-size: .9rem; max-width: 90vw; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; z-index: 1000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .toast, .btn-manual, .btn-live { transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- background grid layer -->
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark" aria-label="Home">
+      <span class="nav-mark-box">QM</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>SYSTEM ACTIVE</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="terminal" role="group" aria-label="Terminal introduction">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="terminal-title">qolani@analyst:~</span>
+      </div>
+      <div class="terminal-body">
+        <p class="term-line"><span class="prompt">$</span> who_am_I</p>
+        <h1 class="hero-name">QOLANI&nbsp;TRUELOVE&nbsp;MOLOI</h1>
+        <p class="term-line term-role">
+          <span class="prompt">$</span> role --current
+          <span class="type-target" id="typeTarget">Data Analyst</span><span class="cursor" aria-hidden="true">▌</span>
+        </p>
+        <p class="term-line term-sub">
+          <span class="prompt">$</span> mission --brief
+          <span class="term-out">Looking to leverage data insights for impactful decision-making in companies and beyond. While
+            developing high quality systems that solves real-world problems.</span>
+          
+        </p>
+        <p class="term-line term-loc">
+          <span class="prompt">$</span> status
+          <span class="term-out">Open to data &amp; analytics roles &amp; software development opportunities</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="kpi-strip" aria-label="Key programme metrics">
+      <div class="kpi">
+        <span class="kpi-num">18<span class="kpi-suffix">+</span></span>
+        <span class="kpi-label">data fields tracked<br>per contact</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">3</span>
+        <span class="kpi-label">districts covered<br>QwaQwa · Harrismith · Kestell</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">6</span>
+        <span class="kpi-label">GC7 indicators<br>monitored monthly</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">&ge;50<span class="kpi-suffix">%</span></span>
+        <span class="kpi-label">referral linkage<br>target tracked</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <!-- CV and cover letter PDFs sit in the same folder as index.html -->
+      <a href="Qolani%20Moloi%20CV.pdf" class="btn btn-ghost btn-cv" download>Download CV</a>
+      <a href="Cover%20letter.pdf" class="btn btn-ghost btn-cv" download>Cover letter</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-inner about-grid">
+    <div class="section-head">
+      <span class="eyebrow">01 — About</span>
+      <h2>From raw exports to<br>decisions people act on.</h2>
+    </div>
+    <div class="about-body">
+      <p>I'm a data analyst and M&amp;E specialist who builds pipelines that real organisations depend on — not dashboards for their own sake. Right now that means running the full data lifecycle for a live, internationally-funded demand creation programme: KoboToolbox in the field, Python and SQL in the middle, Power BI and CCI-standard reports at the end.</p>
+      <p>Outside of that programme, I compete in national challenges and build side projects that stretch the same skill set into new domains — banking risk, fraud, entrepreneurship and sports analytics — because the underlying question is always the same: <em>what does the data actually say, and who needs to hear it? And what can we build with it?</em></p>
+      <div class="about-facts">
+        <dl>
+          <div><dt>Focus</dt><dd>Data pipelines · M&amp;E systems · predictive modelling &amp; software development</dd></div>
+          <div><dt>Core stack</dt><dd>Python · SQL · Power BI · KoboToolbox · Flutter</dd></div>
+          <div><dt>Education</dt><dd>Advanced Diploma in ICT (NQF 7), Sol Plaatje University — completed</dd></div>
+          <div><dt>Status</dt><dd>Actively building — open to collaboration</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">02 — Experience</span>
+      <h2>What I've been running.</h2>
+    </div>
+
+    <div class="timeline">
+
+      <article class="tl-item">
+        <div class="tl-rail"><span class="tl-node"></span></div>
+        <div class="tl-content">
+          <div class="tl-top">
+            <div>
+              <h3>Data Analyst, IT Officer &amp; M&amp;E Coordinator</h3>
+              <p class="tl-org">Pusetso ya Setjhaba CNDC (PYS) — with CCI &amp; Tholwana e Molemo</p>
+            </div>
+            <div class="tl-meta">
+              <span class="tl-date">April 2026 – Present</span>
+            </div>
+          </div>
+          <ul class="tl-list">
+            <li>Designed and deployed a multi-question KoboToolbox form covering 18 variables per contact, offline-capable across QwaQwa, Harrismith and Kestell.</li>
+            <li>Built a 15-cell Python/Pandas cleaning pipeline with a 7-check CCI Compliance Gate that data must pass before submission.</li>
+            <li>Runs full monthly M&amp;E analysis and an 8-chart Power BI / matplotlib dashboard, tracking referral linkage against CCI's ≥50% target.</li>
+            <li>Maintains a SQLite database with weekly ingestion, and prepares monthly CCI-standard reports for CCI, NACOSA and Global Fund GC7 stakeholders.</li>
+            <li>Enforces POPIA compliance across the full data lifecycle — consent, storage, retention and deletion.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl-item">
+        <div class="tl-rail"><span class="tl-node"></span></div>
+        <div class="tl-content">
+          <div class="tl-top">
+            <div>
+              <h3>Deputy Chairperson &amp; Technology Lead</h3>
+              <p class="tl-org">Pusetso ya Setjhaba CNDC (PYS)</p>
+            </div>
+            <div class="tl-meta">
+              <span class="tl-date">Present</span>
+            </div>
+          </div>
+          <ul class="tl-list">
+            <li>Leads technology and digital transformation strategy for the organisation.</li>
+            <li>Built the data-driven proposals that secured ZAF-C-CCI Global Fund grant funding.</li>
+            <li>Leads the SPII (PPD stream) funding application for the Safety &amp; Accountability App.</li>
+            <li>Produced a full CAT (Capacity Assessment Tool) evidence suite for CCI submission.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">03 — Projects</span>
+      <h2>Things I've shipped<br>and things I'm building.</h2>
+    </div>
+
+    <!-- ---------- GROUP A: SOFTWARE DEVELOPMENT ---------- -->
+    <div class="project-group" id="projects-dev">
+      <div class="group-head">
+        <h3 class="group-title">Software development</h3>
+        <p class="group-note">Apps and systems built for real users. Each one has a user manual to download.</p>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- Dev 1: Safety & Accountability -->
+        <article class="pcard">
+          <div class="pcard-head">
+            <span class="pcard-tag">$ flutter run</span>
+            <span class="pill pill-proto">PROTOTYPE COMPLETE</span>
+          </div>
+          <h3>Safety &amp; Accountability App — GPS Emergency Platform</h3>
+          <p class="pcard-sub">Co-Founder, Safety &amp; Accountability Systems (CIPC Registered) · Completed</p>
+          <p class="pcard-desc">A Flutter/Dart mobile app with live GPS capture, a trigger-to-dispatch emergency flow, auto-generated PONR certificates, and anonymous report tracking. SPII (PPD stream) funding application submitted.</p>
+          <div class="pcard-tags">
+            <span>Flutter / Dart</span><span>GPS APIs</span><span>SPII Funding</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn-live btn-live--app" href="https://github.com/qolanimoloi/safety-accountability-app/releases/download/v1.0.0/app-release.apk" rel="noopener noreferrer" aria-label="Download the Android APK, version 1.0.0">⬇ Download APK (v1.0.0)</a>
+            <a class="btn-live" href="https://safetyaccountability.eu.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the admin dashboard (opens in a new tab)">↗ Admin dashboard</a>
+          </div>
+          <p class="manual-hint" style="margin-top:8px;">Android only (91 MB). Your phone may ask you to allow installs from this source.</p>
+          <div class="pcard-actions">
+            <a class="btn-manual" href="Safety%20Accountability%20User%20Manual.pdf" download data-ready="true" data-name="Safety &amp; Accountability App">⬇ User manual (PDF)</a>
+            <span class="manual-hint">How to use and navigate the app</span>
+          </div>
+        </article>
+
+        <!-- Dev 2: Advocate Now -->
+        <article class="pcard">
+          <div class="pcard-head">
+            <span class="pcard-tag">$ book --lawyer</span>
+            <span class="pill pill-proto">ACADEMIC PROJECT</span>
+          </div>
+          <h3>Advocate Now — Lawyer Booking System</h3>
+          <p class="pcard-sub">Team project (4 members) · ICT Diploma, final year · 2025</p>
+          <p class="pcard-desc">A booking system that connects people with lawyers. Users register, browse lawyers filtered by case type (such as divorce or murder), check availability and book an appointment. An emergency booking flow automatically assigns the top-rated available lawyer and notifies them. After a consultation, users rate the lawyer and leave feedback. I worked on the five-entity database design covering users, lawyers, case types, appointments and feedback.</p>
+          <div class="pcard-tags">
+            <span>Database Design</span><span>User Authentication</span><span>Booking System</span><span>Team Project</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn-live btn-live--app" href="https://truelovemoloi.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" aria-label="Launch the live Advocate Now app (opens in a new tab)">↗ Launch live app</a>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn-manual" href="Advocate%20Now%20User%20Manual.pdf" download data-ready="true" data-name="Advocate Now">⬇ User manual (PDF)</a>
+            <span class="manual-hint">How to use and navigate the app</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---------- GROUP B: DATA & ANALYTICS ---------- -->
+    <div class="project-group" id="projects-data">
+      <div class="group-head">
+        <h3 class="group-title">Data &amp; analytics</h3>
+        <p class="group-note">Pipelines, models and reporting built from real datasets.</p>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- Data 1 -->
+        <article class="pcard">
+          <div class="pcard-head">
+            <span class="pcard-tag">$ ./run_cndc_pipeline.py</span>
+            <span class="pill pill-live">LIVE</span>
+          </div>
+          <h3>ZAF-C-CCI HIV Prevention Data Pipeline</h3>
+          <p class="pcard-sub">PYS CNDC — Global Fund GC7 · April 2026 – Present</p>
+          <p class="pcard-desc">End-to-end pipeline for a live, internationally-funded HIV programme: KoboToolbox → Python cleaning (15-cell notebook) → SQL storage → Power BI dashboards → CCI monthly reports. Covers 3 districts, 18+ fields per contact, 6 Global Fund indicators tracked every month.</p>
+          <div class="pcard-tags">
+            <span>Python</span><span>SQL</span><span>KoboToolbox</span><span>Power BI</span><span>Global Fund / CCI</span>
+          </div>
+        </article>
+
+        <!-- Data 2 -->
+        <article class="pcard">
+          <div class="pcard-head">
+            <span class="pcard-tag">$ streamlit run app.py</span>
+            <span class="pill pill-placed">PLACED — NATIONAL</span>
+          </div>
+          <h3>FNB DataQuest 2026 — Credit Risk Modelling</h3>
+          <p class="pcard-sub">FNB Banking Innovation Challenge · 2026</p>
+          <p class="pcard-desc">Co-built a credit risk classification model — logistic regression with WoE/IV feature engineering, ~0.80 AUC — wrapped in a 7-page Streamlit app with a Groq-powered AI chatbot and an HTML loan-decision report. Placed in a national banking data competition.</p>
+          <div class="pcard-tags">
+            <span>Python</span><span>Scikit-learn</span><span>Streamlit</span><span>Groq AI</span><span>Banking Analytics</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn-live btn-live--app" href="https://fnbdataquest-2kdolbfckpzsykz79ugpbr.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Launch the live FNB DataQuest app (opens in a new tab)">↗ Launch live app</a>
+            <a class="btn-live" href="https://github.com/qolanimoloi/fnbDataQuest/blob/main/FNB_DataQuest_2026_Moloi_Chikwane_FINAL.ipynb" target="_blank" rel="noopener noreferrer" aria-label="View the Jupyter notebook on GitHub (opens in a new tab)">&lt;/&gt; View notebook</a>
+          </div>
+        </article>
+
+        <!-- Data 3: Fraud Detection -->
+        <article class="pcard pcard-draft">
+          <div class="pcard-head">
+            <span class="pcard-tag">$ python detect_fraud.py</span>
+            <span class="pill pill-proto">COMPLETE</span>
+          </div>
+          <h3>Fraud Detection in Banking Transactions</h3>
+          <p class="pcard-sub">Independent project · 2026</p>
+          <!-- Qolani: replace this paragraph with your real wrse positives hard to control -->
+          <p class="pcard-desc">A transaction-level fraud detection model that flags anomalous banking activity. It uses feature engineering on transaction patterns, amounts and timing, with precision as the real constraint — catching fraud without burying genuine customers in false declines.</p>
+          <div class="pcard-tags">
+            <span>Python</span><span>Classification</span><span>Anomaly Detection</span><span>Banking Analytics</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn-live" href="https://qolanimoloi.github.io/fraud-detection/" target="_blank" rel="noopener noreferrer" aria-label="View the Fraud Detection project (opens in a new tab)">↗ View project</a>
+            <span class="manual-hint">Opens the live project in a new tab</span>
+          </div>        </article>
+
+        <!-- Data 4: Transfermarkt -->
+        <article class="pcard pcard-draft">
+          <div class="pcard-head">
+            <span class="pcard-tag">$ scrapy crawl transfermarkt</span>
+            <span class="pill pill-proto">COMPLETE</span>
+          </div>
+          <h3>Transfer Value Analytics — Transfermarkt Scouting Model</h3>
+          <p class="pcard-sub">Independent project · 2026</p>
+          <p class="pcard-desc">Scraped player data from Transfermarkt to help clubs answer a hard question before they negotiate: is this transfer fee justified? The model weighs age, on-pitch output (goals, assists), nationality and league strength to flag over- and under-priced players — separating a fairly-priced signing from a hyped-up gamble.</p>
+          <div class="pcard-tags">
+            <span>Python</span><span>Web Scraping</span><span>Pandas</span><span>Sports Analytics</span><span>Feature Engineering</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn-live btn-live--app" href="https://football-market-value-7l26mpnh6jure2nvoanhhw.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Launch the live Transfer Value app (opens in a new tab)">↗ Launch live app</a>
+            <a class="btn-live" href="https://github.com/qolanimoloi/football-market-value/blob/main/model.ipynb" target="_blank" rel="noopener noreferrer" aria-label="View the Jupyter notebook on GitHub (opens in a new tab)">&lt;/&gt; View notebook</a>
+          </div>        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">04 — Technical Expertise</span>
+      <h2>The stack behind it all.</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h3>Data &amp; Analytics</h3>
+        <ul class="skill-list">
+          <li><span>Python</span><small>pandas, matplotlib, seaborn, numpy</small></li>
+          <li><span>SQL</span><small>SQLite, PostgreSQL — queries, schema design</small></li>
+          <li><span>Power BI</span><small>dashboards, DAX, report export</small></li>
+          <li><span>KoboToolbox</span><small>form design, XLSForm, offline deployment</small></li>
+          <li><span>Microsoft Excel</span><small>advanced formulas, pivot tables, Power Query</small></li>
+          <li><span>Jupyter Notebook</span><small>end-to-end analysis pipelines</small></li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Development &amp; Systems</h3>
+        <ul class="skill-list">
+          <li><span>Python</span><small>Flask, automation, scripting</small></li>
+          <li><span>JavaScript</span><small>React, HTML5, CSS3</small></li>
+          <li><span>Flutter / Dart</span><small>mobile app development</small></li>
+          <li><span>Java</span><small>data structures, NetBeans GUI</small></li>
+          <li><span>Django</span><small>backend development</small></li>
+          <li><span>Microsoft Office Suite</span><small>Word, PowerPoint, Access</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="competencies">
+      <h3 class="comp-title">Core Competencies</h3>
+      <div class="chip-grid">
+        <span class="chip">Data Pipeline Design</span>
+        <span class="chip">Data Quality Assurance</span>
+        <span class="chip">Compliance &amp; POPIA Governance</span>
+        <span class="chip">Audit Trails &amp; Documentation</span>
+        <span class="chip">Power BI Dashboard Development</span>
+        <span class="chip">Funder &amp; Stakeholder Reporting</span>
+        <span class="chip">M&amp;E Systems Design</span>
+        <span class="chip">CCI / Global Fund Compliance</span>
+        <span class="chip">Credit Risk Modelling</span>
+        <span class="chip">SQL Database Management</span>
+        <span class="chip">Python Analytics Automation</span>
+        <span class="chip">Mobile App Development</span>
+        <span class="chip">Mentoring &amp; Tutoring</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION & AWARDS ============ -->
+<section class="section" id="education">
+  <div class="section-inner edu-grid">
+    <div class="edu-col">
+      <div class="section-head section-head-sm">
+        <span class="eyebrow">05 — Education</span>
+        <h2>Credentials earned.</h2>
+      </div>
+      <ul class="record-list">
+        <li>
+          <span class="record-mark">▸</span>
+          <div>
+            <h4>Advanced Diploma in ICT – Applications Development <small>(NQF Level 7)</small></h4>
+            <p class="record-org">Sol Plaatje University, Kimberley, Northern Cape</p>
+            <p class="record-meta">Completed · Advanced Data Analysis, Software Development, Database Systems, Information Security</p>
+          </div>
+        </li>
+        <li>
+          <span class="record-mark">▸</span>
+          <div>
+            <h4>Diploma in ICT – Applications Development <small>(NQF Level 6)</small></h4>
+            <p class="record-org">Sol Plaatje University, Kimberley, Northern Cape</p>
+            <p class="record-meta">Completed · Final year average 70% · Software Development, Database Management, Business Applications</p>
+          </div>
+        </li>
+        <li>
+          <span class="record-mark">▸</span>
+          <div>
+            <h4>National Senior Certificate <small>(Matric) — Bachelor's Degree Pass</small></h4>
+            <p class="record-org">New Horizon College</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="edu-col">
+      <div class="section-head section-head-sm">
+        <span class="eyebrow">06 — Recognition</span>
+        <h2>Awards &amp; honours.</h2>
+      </div>
+      <ul class="record-list">
+        <li>
+          <span class="record-mark record-mark-gold">★</span>
+          <div>
+            <h4>Top 100 Best Young Innovators &amp; Entrepreneurs in South Africa</h4>
+            <p class="record-org">ABSA &amp; Young African Entrepreneur Institute (YAEI)</p>
+            <p class="record-meta">Recognised for exceptional innovation and entrepreneurial potential in the technology sector.</p>
+          </div>
+        </li>
+        <li>
+          <span class="record-mark record-mark-gold">★</span>
+          <div>
+            <h4>Best Young Innovators 2025 — Top 10, Northern Cape</h4>
+            <p class="record-org">Absa</p>
+            <p class="record-meta">Regional recognition for outstanding innovation and impact.</p>
+          </div>
+        </li>
+        <li>
+          <span class="record-mark record-mark-gold">★</span>
+          <div>
+            <h4>Innovator of the Month</h4>
+            <p class="record-org">Northern Cape Innovation Forum (NCIF)</p>
+            <p class="record-meta">National recognition for sustained innovative contribution.</p>
+          </div>
+        </li>
+        <li>
+          <span class="record-mark record-mark-gold">★</span>
+          <div>
+            <h4>Innovation Competition 2026 — Winner</h4>
+            <p class="record-org">Northern Cape Innovation Forum (NCIF)</p>
+            <p class="record-meta">Winning entry recognised at provincial level for innovation and real-world impact.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="footer-inner">
+    <div class="terminal terminal-footer">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="terminal-title">qolani@pys-cndc:~</span>
+      </div>
+      <div class="terminal-body">
+        <p class="term-line"><span class="prompt">$</span> contact --send</p>
+        <p class="term-line"><span class="prompt">&gt;</span> <a href="mailto:moloiqolaniqbooi@gmail.com">moloiqolaniqbooi@gmail.com</a></p>
+        <p class="term-line"><span class="prompt">&gt;</span> <a href="tel:+27670041827">+27 67 004 1827</a></p>
+        <!-- Qolani: swap href="#" for your real LinkedIn URL -->
+        <p class="term-line"><span class="prompt">&gt;</span> <a href="#">linkedin.com/in/moloi-qolani-truelove</a></p>
+        <p class="term-line"><span class="prompt">&gt;</span> <a href="Qolani%20Moloi%20CV.pdf" download>Download my CV (PDF)</a></p>
+        <p class="term-line"><span class="prompt">&gt;</span> <a href="Cover%20letter.pdf" download>Download my cover letter (PDF)</a></p>
+        <p class="term-line term-blink"><span class="prompt">$</span> <span class="cursor" aria-hidden="true">▌</span></p>
+      </div>
+    </div>
+    <p class="footer-note">References and supporting portfolio available on request. © <span id="year"></span> Qolani Truelove Moloi.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+<script>
+  // User manual buttons: while data-ready="false" the click shows a "coming soon" message
+  // instead of a broken download. Flip data-ready to "true" once the PDF is uploaded.
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer;
+    document.querySelectorAll('.btn-manual').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        if (btn.getAttribute('data-ready') === 'true') return;
+        e.preventDefault();
+        toast.textContent = 'The ' + btn.getAttribute('data-name') + ' user manual is coming soon.';
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
